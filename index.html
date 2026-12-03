@@ -9,7 +9,7 @@
 <meta name="description" content="Запрошуємо на наше весілля 7 червня 2027 року, Pałac Pstrokonie">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="frame.webp">
 <style>
   :root {
@@ -49,7 +49,8 @@
   .title { position: absolute; top: 34px; left: 0; right: 0; text-align: center; z-index: 1; transition: transform 1.6s cubic-bezier(.3,0,.2,1); }
   .opened .title { transform: translateY(26px); }
   .title .names { font-family: var(--script); font-size: clamp(46px, 13.5vw, 60px); line-height: 1; color: var(--brown); margin: 0; font-weight: 400; }
-  .title .date { margin-top: 10px; font-size: 13px; letter-spacing: .32em; color: var(--muted); }
+  .title .amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: .72em; vertical-align: .06em; margin: 0 .04em; }
+  .title .date { margin-top: 12px; font-size: 16px; letter-spacing: .32em; color: var(--muted); }
 
   .env {
     position: absolute; z-index: 2; left: 50%; top: var(--envtop); width: var(--w); height: var(--h);
@@ -139,6 +140,8 @@
   .opened.s3 .fl.c { transition-delay: .7s; }
   .opened.s3 .fl.a { transition-delay: .5s; }
   .opened.s3 .fl.b { transition-delay: .9s; }
+  .fl.d { left: -14%; bottom: -8%; width: 55%; }
+  .opened.s3 .fl.d { transition-delay: .7s; }
 
   /* пелюстки */
   .petals { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -310,7 +313,7 @@
 <!-- ===== ШАПКА: КОНВЕРТ ===== -->
 <header class="hero" id="top">
   <div class="title" data-k="title" data-n="Імена">
-    <h1 class="names">Лілія &amp; Кирило</h1>
+    <h1 class="names">Лілія <span class="amp">&amp;</span> Кирило</h1>
     <div class="date">07 · 06 · 2027</div>
   </div>
 
@@ -318,8 +321,8 @@
     <img class="tray" data-k="tray" data-n="Піднос" src="tray.webp" alt="" width="900" height="710">
     <img class="doily" data-k="doily" data-n="Серветка" src="doily.webp" alt="" width="900" height="597">
     <div class="env-back"></div>
-    <figure class="hp a" data-k="photo1" data-n="Фото 1"><img src="photo1.webp" alt="Освідчення" width="640" height="800"></figure>
-    <figure class="hp b" data-k="photo2" data-n="Фото 2"><img src="photo2.webp" alt="Лілія і Кирило" width="640" height="800"></figure>
+    <figure class="hp a" data-k="photo1" data-n="Фото 1"><img src="photo2.webp" alt="Лілія і Кирило" width="640" height="800"></figure>
+    <figure class="hp b" data-k="photo2" data-n="Фото 2"><img src="photo1.webp" alt="Освідчення" width="640" height="800"></figure>
     <div class="insert" id="insert" data-k="insert" data-n="Вкладиш">
       <h2 class="i-hi">Дорогі друзі</h2>
       <p class="i-text">Скоро настане день, на який ми чекали з&nbsp;особливим хвилюванням — день нашого весілля. Будемо раді розділити з&nbsp;вами його емоції</p>
@@ -339,8 +342,7 @@
     <div class="flap"><div class="f-front"></div><div class="f-back"></div><i class="lace-e l"></i><i class="lace-e r"></i></div>
     <div class="seal"><img src="emblem-line.webp" alt=""></div>
     <img class="fl a" data-k="flowersA" data-n="Квіти у вазі праворуч" src="flowers-a.webp" alt="" width="420" height="637">
-    <img class="fl b" data-k="flowersB" data-n="Квіти з мереживом" src="flowers-b.webp" alt="" width="520" height="862">
-    <div class="fl c glasses" data-k="glasses" data-n="Келихи ліворуч"><img src="champ-l.webp" alt="" width="400" height="503"><img src="champ-r.webp" alt="" width="400" height="495"></div>
+    <img class="fl d" data-k="candelabra" data-n="Канделябр з квітами" src="candelabra.webp" alt="" width="700" height="890">
     <div class="petals" id="petals"></div>
   </div>
 
@@ -460,7 +462,7 @@
 
 <script>
 // ===== Розкладка шапки: зсув (у частках ширини конверта), розмір, поворот =====
-var LAYOUT = {"insert":{"x":-0.007,"y":0.153,"s":1,"r":0},"env":{"x":-0.007,"y":0.005,"s":1,"r":0},"photo1":{"x":0.003,"y":0.071,"s":1,"r":0},"photo2":{"x":0,"y":-0.017,"s":1,"r":-0.5},"flowersA":{"x":-0.046,"y":-0.072,"s":1,"r":0},"flowersB":{"x":0.879,"y":-0.014,"s":1.17,"r":0}};
+var LAYOUT = {"insert":{"x":-0.007,"y":0.153,"s":1,"r":0},"env":{"x":-0.007,"y":0.005,"s":1,"r":0},"photo1":{"x":0.003,"y":0.071,"s":1,"r":0},"photo2":{"x":0,"y":-0.017,"s":1,"r":-0.5},"flowersA":{"x":-0.046,"y":-0.072,"s":1,"r":0}};
 (function () {
   var KEY = "lk-layout", hero = document.getElementById("top"), env = document.getElementById("env");
   var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
