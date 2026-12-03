@@ -249,11 +249,6 @@
   .in .cheers .spark { animation: spark 3.8s ease-out infinite; }
   @keyframes spark { 0%, 45% { opacity: 0; transform: scale(.3); } 49% { opacity: 1; transform: scale(1); } 64%, 100% { opacity: 0; transform: scale(1.5); } }
 
-  .vinyl { width: 120px; height: 120px; margin: 6px auto 18px; border-radius: 50%; position: relative;
-    background: repeating-radial-gradient(circle, #2b1c1f 0 2px, #3a272b 2px 4px); box-shadow: 0 8px 18px rgba(0,0,0,.3); animation: spin 6s linear infinite; }
-  .vinyl::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: var(--milk) url("emblem.webp") center / 80% no-repeat; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
   /* форма */
   form { text-align: left; margin-top: 14px; }
   label { display: block; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; margin: 16px 0 6px; color: var(--muted); }
@@ -419,13 +414,6 @@
     </div>
     <p>Навколо палацу не так багато варіантів, де зупинитися, але в нашому палаці знайдеться місце для всіх.</p>
     <p class="soon">Деталі щодо можливого трансферу, доїзду, ночівлі та іншого ми надамо пізніше.</p>
-  </section>
-
-  <section class="sheet dark fade" id="pleilyst">
-    <h2>Плейлист у дорогу</h2><div class="orn"></div>
-    <div class="vinyl" aria-hidden="true"></div>
-    <p>Для всіх, хто вирушатиме до нас у день весілля — автомобілем, потягом чи як завгодно, — ми зберемо плейлист, який налаштує вас на наш настрій ще в дорозі.</p>
-    <p class="caps" style="opacity:.75">з’явиться тут перед весіллям</p>
   </section>
 
   <section class="sheet plain fade" id="podarunky">
